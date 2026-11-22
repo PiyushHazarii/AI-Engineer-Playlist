@@ -31,8 +31,11 @@ This repository documents hands-on implementations organized day-by-day and week
 │   ├── Day 15: RAG Evaluation & Ground Truth Validation
 │   ├── Day 16: Stateful Graphs & Routing with LangGraph
 │   └── Restaurant_AI_Agent: LangGraph Multi-Step Order Simulation
-└── Week 5: Multi-Agent Systems
-    └── Mutli_Agent_System: Manager & Specialized Worker Agents
+├── Week 5: Multi-Agent Systems
+│   └── Mutli_Agent_System: Manager & Specialized Worker Agents
+└── Week 6: MCP & Autonomous Coding Agents
+    ├── MCP_Server: FastMCP Server with Custom Tool Implementations
+    └── AI_Coding_Agent: Autonomous Bug-Fixing Agent with Groq LLM & Verification Loop
 ```
 
 ---
@@ -78,16 +81,27 @@ This repository documents hands-on implementations organized day-by-day and week
   * Calculation Specialist Agent (Math calculation tool).
   * Shared execution notes and token consumption tracking.
 
+### **Week 6: MCP & Autonomous Coding Agents**
+* **Project – FastMCP Server (`MCP_Server`):**
+  * Building a Model Context Protocol (MCP) server using FastMCP.
+  * Exposing custom callable tools to Claude Desktop / MCP-compatible clients.
+* **Project – Mini Coding Agent (`AI_Coding_Agent`):**
+  * Fully autonomous bug-fixing agent with Groq LLM and tool calling without LangGraph.
+  * Custom tools: `search_files`, `search_in_file`, and atomic `replace_line`.
+  * Multi-attempt execution loop with automated compilation/running (`g++`, `javac`/`java`).
+  * Self-healing compiler error feedback loop and automatic file snapshot rollback safety.
+  * Multi-language test environments (C++ and Java).
+
 ---
 
 ## 🛠️ Tech Stack
 
 * **LLM Providers:** Groq (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, Llama 3 models)
-* **Agent Frameworks:** LangGraph, Custom ReAct Loops
+* **Agent Frameworks & Protocols:** LangGraph, Custom ReAct Loops, FastMCP (Model Context Protocol)
 * **Vector Databases & Search:** Qdrant Cloud, NumPy Cosine Similarity
 * **Embeddings:** HuggingFace `sentence-transformers` (`all-MiniLM-L6-v2`)
 * **API & Backend:** FastAPI, Pydantic v2, Uvicorn
-* **Tools & Search:** Tavily API, PyPDF, UV package manager
+* **Tools & Compilers:** Tavily API, PyPDF, UV package manager, g++, JDK/javac
 
 ---
 
