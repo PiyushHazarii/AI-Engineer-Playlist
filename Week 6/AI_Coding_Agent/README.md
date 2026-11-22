@@ -1,33 +1,60 @@
-# Mini Coding Agent
+# 🛠️ Mini Coding Agent (LLM + Autonomous Tool Calling)
 
-A lightweight coding agent that finds and fixes small bugs using Groq LLM and file manipulation tools without LangGraph.
+A lightweight, autonomous coding agent built from scratch using Groq LLM and function calling (without LangGraph or heavy orchestration frameworks). It navigates a codebase, locates bugs described in natural English, edits code line-by-line, verifies fixes via compiler execution, and automatically rolls back if it fails to fix the bug.
 
-## Structure
+---
+
+## 🏗️ Architecture & Project Structure
 
 ```text
 Week 6/AI_Coding_Agent/
-├── main.py              # Main agent loop (LLM + tools + compiler verification)
-├── tools.py             # Groq function calling tools (search_files, search_in_file, replace_line)
-├── Practice.java        # Java version of practice code with intentional bugs to fix
-└── cpp_project/
-    └── main.cpp         # Original C++ version of practice code
+├── main.py                                      # Main autonomous agent loop & execution controller
+├── tools.py                                     # Groq function calling tools & workspace handlers
+├── Java_test/
+│   └── Practice.java                            # Java practice suite with deliberate test cases/bugs
+├── cpp_project/
+│   └── main.cpp                                 # C++ practice suite with deliberate test cases/bugs
+├── Mini Coding Agent Architecture Infographic.png # High-level architecture visualization
+└── README.md                                    # Documentation and guide
 ```
 
-## How It Works
+---
 
-1. **User input**: You describe the bug in simple English.
-2. **Tool calling**: The LLM queries `search_files` to find candidate files, reads code with `search_in_file`, and modifies problematic lines with `replace_line`.
-3. **Verification**: The agent compiles and runs the updated code, presenting output for confirmation.
-4. **Retry Loop**: Up to 3 attempts with automatic compiler feedback if compilation fails.
+## ⚡ Core Concept & Workflow
 
-## Running
+1. **Bug Report (Natural Language):** You describe the issue in plain English (e.g. *"isPrime is failing on negative numbers"* or *"sum_array is giving incorrect result"*).
+2. **Snapshot Creation:** Before touching any code, the agent creates a byte snapshot of all workspace files to ensure zero data loss.
+3. **Autonomous Tool Loop (Max 10 steps per attempt):**
+   - `search_files(keyword)`: Discovers which files are relevant to the reported bug.
+   - `search_in_file(path, keyword)`: Inspects code with 1-based line numbers.
+   - `replace_line(path, line_number, new_line)`: Makes precise, atomic single-line code modifications.
+4. **Automated Verification:**
+   - Compiles and runs the code (`g++` for C++ or `javac`/`java` for Java).
+   - If compile fails: Compiler error logs are fed back into the LLM context to self-correct in the next step.
+   - If compile succeeds: Displays actual output vs expected output and asks for user confirmation.
+5. **Safety Rollback:** If the agent fails to resolve the bug within 3 attempts, all files are automatically restored to their initial snapshot state.
 
-Ensure `GROQ_API_KEY` is present in your root `.env` file, then run:
+---
 
+## 🚀 How to Run
+
+Ensure `GROQ_API_KEY` is configured in your root `.env` file.
+
+### 1. Run on C++ Project (Default)
 ```bash
-# Run against C++ project:
+# From Week 6/AI_Coding_Agent directory
 uv run main.py
 
-# Run against Java or custom folder:
-uv run main.py .
+# Or specifying explicit path
+python main.py cpp_project
 ```
+
+### 2. Run on Java Project
+```bash
+python main.py Java_test
+```
+
+### 3. Dependencies
+- Python 3.10+
+- `groq` SDK
+- `python-dotenv`
