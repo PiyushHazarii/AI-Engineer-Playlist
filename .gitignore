@@ -56,3 +56,6 @@ $RECYCLE.BIN/
 *.log
 *.sqlite3
 *.db
+
+# Java compiled files
+*.class
